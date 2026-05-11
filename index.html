@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giretharan S. | Backend & Systems Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--accent-color);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Project Cards */
+        .project-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+
+        .tech-stack {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-primary);
+        }
+
+        /* Skills Tags */
+        .skills-category {
+            margin-bottom: 20px;
+        }
+
+        .skills-category h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .contact-links {
+                flex-direction: column;
+                gap: 5px;
+            }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Giretharan S.</h1>
+        <div class="header-subtitle">Backend & Systems Engineering</div>
+        <div class="contact-links">
+            <a href="https://github.com/Giretharan-0172" target="_blank">GitHub</a> | 
+            <a href="#" target="_blank">LinkedIn</a> | 
+            <a href="mailto:giretharan.sendhilkumar@outlook.com">Email</a> | 
+            <span>+91 877 874 9008</span>
+        </div>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>I am a 3rd-year Computer Science and Engineering student at IIIT Kottayam (Batch of 2027). I specialize in building reliable backend services and low-level infrastructure. I learn best by building from first principles—whether that means writing a multi-threaded web crawler in C++ or a custom network proxy in Java—and scaling those concepts using modern containerization and cloud tools.</p>
+    </section>
+
+    <section>
+        <h2>Featured Work</h2>
+
+        <div class="project-card">
+            <h3>Java HTTP/HTTPS Passthrough Proxy</h3>
+            <span class="tech-stack">Java (Standard Library) • java.net.Socket • Concurrency</span>
+            <ul>
+                <li><strong>What it is:</strong> A multi-threaded network proxy built completely from scratch without any external frameworks.</li>
+                <li><strong>The Engineering:</strong> Drops down to the raw socket layer to intercept, log, and forward HTTP traffic. To handle encrypted traffic, it implements <code>CONNECT</code> tunneling to open raw TCP pipelines. Managed thread pools using <code>ExecutorService</code>, allowing the proxy to handle dozens of concurrent browser requests without blocking or dropping connections.</li>
+            </ul>
+        </div>
+
+        <div class="project-card">
+            <h3>SherByte | High-Speed News Aggregator</h3>
+            <span class="tech-stack">Java • Spring Boot • PostgreSQL • Redis • Docker</span>
+            <ul>
+                <li><strong>What it is:</strong> The backend engine for a personalized news feed that fetches, processes, and serves hundreds of articles daily.</li>
+                <li><strong>The Engineering:</strong> Built an automated pipeline that ingests 800+ articles a day and uses an AI API for summarization. Engineered a feed-scoring algorithm behind a Redis caching layer to alleviate read-heavy database strain, successfully bringing feed delivery latency down to under 50 milliseconds.</li>
+            </ul>
+        </div>
+
+        <div class="project-card">
+            <h3>Parallel Web Crawler</h3>
+            <span class="tech-stack">C++ • OpenMP</span>
+            <ul>
+                <li><strong>What it is:</strong> A high-throughput, multi-threaded web crawler built from the ground up.</li>
+                <li><strong>The Engineering:</strong> Written in pure C++ to deeply understand how network I/O blocking affects performance. Parallelized network requests using OpenMP and carefully managed thread synchronization to prevent race conditions, doubling the crawling throughput compared to a single-threaded approach while strictly respecting <code>robots.txt</code> rules.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Professional Experience</h2>
+        <div class="project-card" style="border: none; padding: 0; background: none;">
+            <h3>Software Development Intern | YaazhTech</h3>
+            <span class="tech-stack">2025 • Salem, Tamil Nadu</span>
+            <ul>
+                <li>Built core backend modules for a full-stack Inventory Management System.</li>
+                <li>Integrated <strong>Amazon DynamoDB</strong> to ensure highly available, scalable data storage for enterprise inventory, moving away from traditional SQL constraints for this specific workload.</li>
+                <li>Engineered automated GST tax calculations, PDF invoice generation, and Excel-based batch uploading for bulk inventory entry.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Other Projects</h2>
+        <ul>
+            <li><strong>Vector Retrieval Microservice:</strong> A Java backend built to manage document chunking and vector search, acting as the high-throughput retrieval pipeline for an AI-powered RAG architecture.</li>
+            <li><strong>Conflict Risk ML Engine:</strong> An academic data science pipeline using R and Random Forests to predict country-level conflict risks across 178 countries. Implemented strict sliding-window cross-validation to prevent temporal data leakage.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Tech Stack</h2>
+        
+        <div class="skills-category">
+            <h4>Languages & Frameworks</h4>
+            <div class="skill-tags">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Spring Boot</span>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <h4>Databases & Caching</h4>
+            <div class="skill-tags">
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Amazon DynamoDB</span>
+                <span class="skill-tag">Redis</span>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <h4>Infrastructure & DevOps</h4>
+            <div class="skill-tags">
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Minikube</span>
+                <span class="skill-tag">Terraform</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Knative</span>
+                <span class="skill-tag">OpenFaaS</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <div style="margin-bottom: 20px;">
+            <h3 style="color: var(--text-primary);">Indian Institute of Information Technology (IIIT), Kottayam</h3>
+            <p style="margin-bottom: 5px;">B.Tech in Computer Science and Engineering</p>
+            <span class="tech-stack">Expected May 2027</span>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
